@@ -330,6 +330,7 @@ class GoCardlessRepository private constructor(
 
     suspend fun saveSecret(id: String, key: String) {
         secrets.saveSecret(id, key)
+        tokenManager.clear()
     }
 
     suspend fun saveNotificationTime(time: String) {
