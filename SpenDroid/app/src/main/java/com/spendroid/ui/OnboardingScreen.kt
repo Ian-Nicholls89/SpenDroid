@@ -71,9 +71,31 @@ fun OnboardingScreen(
         OnboardingStep(
             number = "1",
             title = "Create a free GoCardless account",
-            detail = "Sign up at $helpUrl, then open Developers → User secrets and create one. " +
-                "There is no charge for personal use.",
-        )
+            detail = null,
+        ) {
+            val linkColour = MaterialTheme.colorScheme.primary
+            Text(
+                text = androidx.compose.ui.text.buildAnnotatedString {
+                    append("Sign up at ")
+                    withLink(
+                        androidx.compose.ui.text.LinkAnnotation.Url(
+                            helpUrl,
+                            androidx.compose.ui.text.TextLinkStyles(
+                                style = androidx.compose.ui.text.SpanStyle(
+                                    color = linkColour,
+                                    textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                                ),
+                            ),
+                        ),
+                    ) {
+                        append("ob.nordigen.com")
+                    }
+                    append(", then open Developers → User secrets and create one. There is no charge for personal use.")
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         OnboardingStep(
             number = "2",
             title = "Paste the two secrets below",
@@ -124,9 +146,25 @@ fun OnboardingScreen(
 
         if (!state.hasCredentials) {
             Spacer(Modifier.height(12.dp))
+            val hintColour = MaterialTheme.colorScheme.primary
             Text(
-                "Get your secret from $helpUrl (Developer > User secrets). " +
-                    "It is stored only on this device.",
+                text = androidx.compose.ui.text.buildAnnotatedString {
+                    append("Get your secret from ")
+                    withLink(
+                        androidx.compose.ui.text.LinkAnnotation.Url(
+                            helpUrl,
+                            androidx.compose.ui.text.TextLinkStyles(
+                                style = androidx.compose.ui.text.SpanStyle(
+                                    color = hintColour,
+                                    textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                                ),
+                            ),
+                        ),
+                    ) {
+                        append("ob.nordigen.com")
+                    }
+                    append(" (Developer > User secrets). It is stored only on this device.")
+                },
                 style = MaterialTheme.typography.bodySmall,
             )
         } else {
@@ -203,7 +241,7 @@ private fun InstitutionRow(
     }
 }
 @Composable
-private fun OnboardingStep(number: String, title: String, detail: String) {
+private fun OnboardingStep(number: String, title: String, detail: String?, content: @Composable (() -> Unit)? = null) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -225,11 +263,15 @@ private fun OnboardingStep(number: String, title: String, detail: String) {
         Spacer(Modifier.width(12.dp))
         Column {
             Text(title, style = MaterialTheme.typography.titleSmall)
-            Text(
-                detail,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (content != null) {
+                content()
+            } else if (detail != null) {
+                Text(
+                    detail,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

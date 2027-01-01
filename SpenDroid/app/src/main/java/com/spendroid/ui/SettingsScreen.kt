@@ -441,8 +441,25 @@ private fun CredentialsSection(
 ) {
     Text("GoCardless API credentials", style = MaterialTheme.typography.titleMedium)
     Spacer(Modifier.height(4.dp))
+    val linkColour = MaterialTheme.colorScheme.primary
     Text(
-        "Get these from https://ob.nordigen.com/ → Developer → User secrets",
+        text = androidx.compose.ui.text.buildAnnotatedString {
+            append("Get these from ")
+            withLink(
+                androidx.compose.ui.text.LinkAnnotation.Url(
+                    "https://ob.nordigen.com/",
+                    androidx.compose.ui.text.TextLinkStyles(
+                        style = androidx.compose.ui.text.SpanStyle(
+                            color = linkColour,
+                            textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                        ),
+                    ),
+                ),
+            ) {
+                append("ob.nordigen.com")
+            }
+            append(" → Developer → User secrets")
+        },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
